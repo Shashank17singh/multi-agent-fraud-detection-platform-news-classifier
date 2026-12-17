@@ -14,17 +14,42 @@ The upstream dataset card lists [CC BY-NC-SA 4.0](https://creativecommons.org/li
 
 ## Kaggle training run
 
-[Saved notebook, version 1](https://www.kaggle.com/code/shashanksingh17/economic-fraud-news-classifier?scriptVersionId=384047128). The run retained 1,014 candidate economic-fraud articles, using 812 for training and 202 for testing.
+[Saved Kaggle notebook, version 1](https://www.kaggle.com/code/shashanksingh17/economic-fraud-news-classifier?scriptVersionId=384047128) · [Live Streamlit evaluation](https://economic-fraud-news-classifier.streamlit.app/)
 
-| Holdout metric | Value |
+The Kaggle run retained 1,014 candidate economic-fraud articles. It used 812 for training and 202 for testing. The holdout contains 125 real and 77 fake articles. The fitted vocabulary contains 37,416 features.
+
+### Held-out classification metrics
+
+The fake class is positive. The binary cutoff is 0.50. ROC-AUC summarizes ranking across cutoffs.
+
+| Metric | Value |
 |---|---:|
-| Accuracy at 0.50 | 93.07% |
-| Fake-class F1 at 0.50 | 0.900 |
+| Accuracy | 93.07% |
+| Fake precision | 100.00% |
+| Fake recall | 81.82% |
+| Fake F1 | 0.900 |
 | ROC-AUC | 0.9974 |
-| Share receiving a likely label | 71.29% |
-| Accuracy among likely labels | 99.31% |
+| Real recall | 100.00% |
 
-The fitted model and full metrics from that run are in `artifacts/`.
+### Confusion matrix at 0.50
+
+| Actual class | Predicted real | Predicted fake |
+|---|---:|---:|
+| Real | 125 | 0 |
+| Fake | 14 | 63 |
+
+### Screening policy on the same holdout
+
+The app assigns **likely real** at scores of 0.35 or below and **likely fake** at scores of 0.65 or above. Scores in between are **uncertain**.
+
+| Metric | Value |
+|---|---:|
+| Decision coverage | 71.29% (144/202) |
+| Accuracy among likely labels | 99.31% (143/144) |
+| Uncertain outcomes | 58 |
+| Test articles with no known features | 0 |
+
+These results describe the filtered ISOT holdout. The fitted model and [saved evaluation metrics](artifacts/metrics.json) are in `artifacts/`.
 
 ## Run or deploy
 
