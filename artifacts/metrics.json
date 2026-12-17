@@ -1,0 +1,27 @@
+{
+  "dataset": "clmentbisaillon/fake-and-real-news-dataset",
+  "training_environment": "Kaggle",
+  "train_rows": 812,
+  "test_rows": 202,
+  "class_support_test": {
+    "0": 125,
+    "1": 77
+  },
+  "accuracy": 0.9306930693069307,
+  "fake_f1": 0.9,
+  "roc_auc": 0.9974025974025974,
+  "coverage": 0.7128712871287128,
+  "no_features": 0,
+  "covered_accuracy": 0.9930555555555556,
+  "confusion_matrix_real_fake": [
+    [
+      125,
+      0
+    ],
+    [
+      14,
+      63
+    ]
+  ],
+  "fitted_features": 37416
+}

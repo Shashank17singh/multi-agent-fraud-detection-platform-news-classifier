@@ -12,6 +12,20 @@ Training filters the Kaggle data to candidate economic-fraud articles using the 
 
 The upstream dataset card lists [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). This is a noncommercial academic demo. The repository excludes the raw articles.
 
+## Kaggle training run
+
+[Saved notebook, version 1](https://www.kaggle.com/code/shashanksingh17/economic-fraud-news-classifier?scriptVersionId=384047128). The run retained 1,014 candidate economic-fraud articles, using 812 for training and 202 for testing.
+
+| Holdout metric | Value |
+|---|---:|
+| Accuracy at 0.50 | 93.07% |
+| Fake-class F1 at 0.50 | 0.900 |
+| ROC-AUC | 0.9974 |
+| Share receiving a likely label | 71.29% |
+| Accuracy among likely labels | 99.31% |
+
+The fitted model and full metrics from that run are in `artifacts/`.
+
 ## Run or deploy
 
 For Streamlit Community Cloud, select `main` and `app.py` from this repository after committing the two training outputs. Use a Streamlit account with access to the private GitHub repository.
